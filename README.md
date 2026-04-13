@@ -47,6 +47,7 @@ tokensmasher picks the right summariser based on the output content:
 | Driver | Triggers on | Summary |
 |---|---|---|
 | **phpunit** | Output containing `PHPUnit N.N` header | Success: single OK line. Failure: `FAILURES!` block + one stacktrace frame per failing test — usually enough to diagnose without retrieving the full output |
+| **pytest** | Output containing `=== test session starts ===` header | Success: `OK — <summary>`. Failure: `FAILED` + summary + per-failing-test name, first assertion error, and `file.py:line` reference. Collection error: `ERROR` + last error message + file reference |
 | **generic** | Anything else (fallback) | Last 20 non-empty lines |
 
 The generic driver is rarely worth using — it's a dumb tail. If your tool isn't listed above, just read the output directly.
