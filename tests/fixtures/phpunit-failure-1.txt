@@ -1,0 +1,40 @@
+PHPUnit 11.5.42 by Sebastian Bergmann and contributors.
+
+Runtime:       PHP 8.4.15
+Configuration: /home/user/src/myapp/www.example.com/phpunit.xml.dist
+
+PHP Deprecated:  Symfony\Component\Security\Acl\Voter\AclVoter::__construct(): Implicitly marking parameter $logger as nullable is deprecated, the explicit nullable type must be used instead in /home/user/src/myapp/www.example.com/vendor/symfony/security-acl/Voter/AclVoter.php on line 65
+PHP Deprecated:  Symfony\Component\Security\Acl\Dbal\MutableAclProvider::__construct(): Implicitly marking parameter $cache as nullable is deprecated, the explicit nullable type must be used instead in /home/user/src/myapp/www.example.com/vendor/symfony/security-acl/Dbal/MutableAclProvider.php on line 43
+PHP Deprecated:  Symfony\Component\Security\Acl\Dbal\AclProvider::__construct(): Implicitly marking parameter $cache as nullable is deprecated, the explicit nullable type must be used instead in /home/user/src/myapp/www.example.com/vendor/symfony/security-acl/Dbal/AclProvider.php on line 59
+D...F.................                                            22 / 22 (100%)
+
+Detected 14 tests where the duration exceeded the maximum duration.
+
+ 1. 00:03.810 (00:00.500) tests\integration\Acme\Test\Api\Controller\AccessTokenControllerTest::post_is_rate_limited
+ 2. 00:01.108 (00:00.500) tests\integration\Acme\Test\Api\Controller\AccessTokenControllerTest::smoke_test_auth_code_grant
+ 3. 00:00.951 (00:00.500) tests\integration\Acme\Test\Api\Controller\AccessTokenControllerTest::refresh_token_grant_maintains_all_access
+ 4. 00:00.893 (00:00.500) tests\integration\Acme\Test\Api\Controller\AccessTokenControllerTest::smoke_test_refresh_token_grant
+ 5. 00:00.769 (00:00.500) tests\integration\Acme\Test\Api\Controller\AccessTokenControllerTest::refresh_token_grant_rejects_suspended_users
+ 6. 00:00.710 (00:00.500) tests\integration\Acme\Test\Api\Controller\AccessTokenControllerTest::refresh_token_grant_rejects_locked_users
+ 7. 00:00.661 (00:00.500) tests\integration\Acme\Test\Api\Controller\AccessTokenControllerTest::smoke_test_password_grant
+ 8. 00:00.629 (00:00.500) tests\integration\Acme\Test\Api\Controller\AccessTokenControllerTest::ip_address_and_user_agent_are_stored_with_token
+ 9. 00:00.621 (00:00.500) tests\integration\Acme\Test\Api\Controller\AccessTokenControllerTest::bearer_response_contains_user_id
+10. 00:00.553 (00:00.500) tests\integration\Acme\Test\Api\Controller\AccessTokenControllerTest::auth_code_grant_with_pkce_s256
+11. 00:00.520 (00:00.500) tests\integration\Acme\Test\Api\Controller\AccessTokenControllerTest::password_grant_rejects_users_with_two_factor_enabled
+12. 00:00.514 (00:00.500) tests\integration\Acme\Test\Api\Controller\AccessTokenControllerTest::password_grant_returns_some_context_on_failure_for_suspension
+13. 00:00.510 (00:00.500) tests\integration\Acme\Test\Api\Controller\AccessTokenControllerTest::password_grant_ignores_suspension_if_sending_the_wrong_creds
+14. 00:00.504 (00:00.500) tests\integration\Acme\Test\Api\Controller\AccessTokenControllerTest::password_grant_returns_some_context_on_failure_for_locked
+
+PID: 416334
+
+Time: 00:13.944, Memory: 80.50 MB
+
+There was 1 failure:
+
+1) tests\integration\Acme\Test\Api\Controller\AccessTokenControllerTest::smoke_test_password_grant
+Failed asserting that 0 is equal to 1 or is greater than 1.
+
+/home/user/src/myapp/www.example.com/tests/integration/Acme/Test/Api/Controller/AccessTokenControllerTest.php:193
+
+FAILURES!
+Tests: 22, Assertions: 62, Failures: 1, Deprecations: 5.

@@ -1,0 +1,33 @@
+============================= test session starts ==============================
+platform linux -- Python 3.12.3, pytest-9.0.3, pluggy-1.6.0
+cachedir: .pytest_cache
+rootdir: /home/user/src/myproject
+configfile: pyproject.toml
+collecting ... collected 24 items
+
+tests/test_auth.py::test_login_success PASSED                           [  4%]
+tests/test_auth.py::test_login_failure PASSED                           [  8%]
+tests/test_auth.py::test_logout PASSED                                  [ 12%]
+tests/test_users.py::test_create_user PASSED                            [ 16%]
+tests/test_users.py::test_delete_user PASSED                            [ 20%]
+tests/test_users.py::test_list_users PASSED                             [ 25%]
+tests/test_users.py::test_get_user PASSED                               [ 29%]
+tests/test_users.py::test_update_user PASSED                            [ 33%]
+tests/test_api.py::test_health_check PASSED                             [ 37%]
+tests/test_api.py::test_rate_limiting PASSED                            [ 41%]
+tests/test_api.py::test_pagination PASSED                               [ 45%]
+tests/test_api.py::test_sorting PASSED                                  [ 50%]
+tests/test_api.py::test_filtering PASSED                                [ 54%]
+tests/test_models.py::test_user_model PASSED                            [ 58%]
+tests/test_models.py::test_product_model PASSED                         [ 62%]
+tests/test_models.py::test_order_model PASSED                           [ 66%]
+tests/test_models.py::test_category_model PASSED                        [ 70%]
+tests/test_models.py::test_tag_model PASSED                             [ 75%]
+tests/test_models.py::test_review_model PASSED                          [ 79%]
+tests/test_utils.py::test_format_date PASSED                            [ 83%]
+tests/test_utils.py::test_slugify PASSED                                [ 87%]
+tests/test_utils.py::test_truncate PASSED                               [ 91%]
+tests/test_utils.py::test_sanitize PASSED                               [ 95%]
+tests/test_utils.py::test_hash_password PASSED                          [100%]
+
+============================== 24 passed in 0.60s ==============================

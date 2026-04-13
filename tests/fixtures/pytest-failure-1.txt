@@ -1,0 +1,38 @@
+============================= test session starts ==============================
+platform linux -- Python 3.12.3, pytest-9.0.3, pluggy-1.6.0
+cachedir: .pytest_cache
+rootdir: /home/user/src/myproject
+configfile: pyproject.toml
+collecting ... collected 5 items
+
+tests/test_auth.py::test_login_success PASSED                           [ 20%]
+tests/test_auth.py::test_login_with_invalid_password FAILED             [ 40%]
+tests/test_auth.py::test_login_with_locked_account FAILED               [ 60%]
+tests/test_auth.py::test_logout PASSED                                  [ 80%]
+tests/test_auth.py::test_session_expiry PASSED                          [100%]
+
+=================================== FAILURES ===================================
+_________________ test_login_with_invalid_password _________________
+
+    def test_login_with_invalid_password():
+        client = TestClient(app)
+        response = client.post("/auth/login", json={"email": "user@example.com", "password": "wrong"})
+>       assert response.status_code == 401
+E       AssertionError: assert 200 == 401
+E        +  where 200 = <Response [200]>.status_code
+
+/home/user/src/myproject/tests/test_auth.py:42: AssertionError
+__________________ test_login_with_locked_account __________________
+
+    def test_login_with_locked_account():
+        client = TestClient(app)
+        response = client.post("/auth/login", json={"email": "locked@example.com", "password": "pass"})
+>       assert response.status_code == 403
+E       AssertionError: assert 200 == 403
+E        +  where 200 = <Response [200]>.status_code
+
+/home/user/src/myproject/tests/test_auth.py:58: AssertionError
+=========================== short test summary info ============================
+FAILED tests/test_auth.py::test_login_with_invalid_password - AssertionError: assert 200 == 401
+FAILED tests/test_auth.py::test_login_with_locked_account - AssertionError: assert 200 == 403
+======================= 2 failed, 3 passed in 0.25s ===========================
